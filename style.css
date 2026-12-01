@@ -555,4 +555,4 @@ html:has(.art-page){scroll-behavior:smooth}
 
 /* illustrations on the research overview */
 .rs .three a.has-thumb{display:block}
-.rs .three .thumb{display:block;width:100%;max-width:380px;aspect-ratio:2.5/1;object-fit:contain;object-position:left center;margin-bottom:14px}
+.rs .three .thumb{display:block;width:100%;max-width:380px;aspect-ratio:2.4/1;object-fit:cover;object-position:center;margin-bottom:14px}
