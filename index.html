@@ -9,34 +9,74 @@
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Old+Standard+TT:ital,wght@0,400;0,700;1,400&display=swap">
 <link rel="stylesheet" href="style.css">
 <script src="site.js"></script>
-
 </head>
 <body>
-<header class="top home">
+<header class="top">
   <a class="name" href="index.html">Neeta Khanuja</a>
+  <nav aria-label="Main"><a href="research.html">research</a><a href="design.html">design</a><a href="art.html">art</a><a href="publications.html">publications</a><a href="about.html">about</a><a href="cv.html">cv</a></nav>
 </header>
 
-<div style="height:calc(clamp(120px,18vw,260px) - 70px)"></div>
-
-<section class="col center">
-  <p class="lede">I am a designer and HCI researcher interested in how people come to understand themselves through technology, the body and the spaces they live in.</p>
-  <div style="height:40px"></div>
-  <p>I am a PhD student at the Human-Computer Interaction Institute at Carnegie Mellon University and Instituto Superior Técnico, University of Lisbon. My research focuses on how self-perceptions of aging can be understood and operationalized in HCI research and design. Before my PhD, I designed for accessibility and wayfinding. Alongside it, I keep a drawing and installation practice.</p>
+<section class="col center home-q">
+  <p class="vision">I design for self-understanding: how people come to understand themselves through technology, the body and the spaces they live in.</p>
 </section>
 
 <div class="gap-s"></div>
 
-<nav aria-label="Main">
-  <ul class="ways">
-    <li><a href="research.html">research</a></li>
-    <li><a href="design.html">design</a></li>
-    <li><a href="art.html">art</a></li>
-    <li><a href="publications.html">publications</a></li>
-    <li><a href="about.html">about</a></li>
-    <li><a href="cv.html">cv</a></li>
-  </ul>
-</nav>
+<section class="rs">
+  <svg id="flow" aria-hidden="true"><path/><path/><path/><circle r="4"/><circle r="4"/><circle r="4"/></svg>
+  <div class="intro" id="origin">
+    <h1>How can self-perceptions of aging be understood and operationalized in HCI research and design?</h1>
+    <p>Self-perceptions of aging (SPA) describe how older adults understand and evaluate their own aging. Although SPA is associated with health and well-being and is modifiable, it has received limited attention as a basis for design in HCI. My research examines SPA in context, develops ways to elicit it, and explores how technology can engage with SPA through reflection and design.</p>
+  </div>
+  <nav class="three" aria-label="Three parts of the PhD">
+    <a href="phase1.html" data-end class="has-thumb"><img class="thumb" src="img/research-1/thumb-part1.jpg" alt="Illustration of an older woman filling in the probe booklet, and an interview at a table." loading="lazy"><div><b>one</b><span>Understanding <span class="nw">self-perceptions</span> of aging in context</span><em>probes and interviews with older adults</em></div></a>
+    <a href="phase2.html" data-end class="has-thumb"><img class="thumb" src="img/research-2/thumb-part2.jpg" alt="Illustration of an older man choosing a reflection card and speaking his reflection to the app." loading="lazy"><div><b>two</b><span>Operationalizing SPA through research through design</span><em>an SPA self-reflection tool</em></div></a>
+    <a href="phase3.html" data-end class="has-thumb"><img class="thumb" src="img/research-3/thumb-part3.jpg" alt="Illustration of practitioners reading cards on a wall, beside an empathic card." loading="lazy"><div><b>three</b><span>Materializing SPA in design</span><em>co-design with HCI practitioners and older adults</em></div></a>
+  </nav>
+</section>
 
-
+<script>
+(function(){
+  var svg=document.getElementById('flow'); if(!svg) return;
+  var paths=svg.querySelectorAll('path'), dots=svg.querySelectorAll('circle'), box=svg.parentNode;
+  var reduce=window.matchMedia&&window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  var drawn=false;
+  function build(){
+    if(getComputedStyle(svg).display==='none') return;
+    var b=box.getBoundingClientRect(), o=document.getElementById('origin').getBoundingClientRect();
+    var mr=box.querySelectorAll('[data-end]')[1].getBoundingClientRect();
+    var ox=o.right-b.left+24, oy=mr.top-b.top+mr.height*0.5;
+    box.querySelectorAll('[data-end]').forEach(function(e,i){
+      var r=e.getBoundingClientRect(), ex=r.left-b.left-22, ey=r.top-b.top+r.height*0.5;
+      // out from the text, turn, run straight, turn again into the part
+      var dx=ex-ox, dy=ey-oy, bx=ox+dx*0.42, rr=0, sg=dy<0?-1:1, d;
+      if(Math.abs(dy)<4){ d='M'+ox+' '+oy+' L'+ex+' '+ey; }
+      else {
+        d='M'+ox+' '+oy+' L'+(bx-rr)+' '+oy+
+          ' Q'+bx+' '+oy+' '+bx+' '+(oy+sg*rr)+
+          ' L'+bx+' '+(ey-sg*rr)+
+          ' Q'+bx+' '+ey+' '+(bx+rr)+' '+ey+
+          ' L'+ex+' '+ey;
+      }
+      var p=paths[i]; p.setAttribute('d',d);
+      dots[i].setAttribute('cx',ex); dots[i].setAttribute('cy',ey);
+      var L=p.getTotalLength();
+      p.style.strokeDasharray=L;
+      if(!drawn && !reduce){ p.style.transition='none'; p.style.strokeDashoffset=L; dots[i].style.opacity=0; }
+      else { p.style.strokeDashoffset=0; dots[i].style.opacity=1; }
+    });
+    if(!drawn && !reduce){
+      drawn=true;
+      requestAnimationFrame(function(){ requestAnimationFrame(function(){
+        paths.forEach(function(p,i){ var dl=(0.2+i*0.35); p.style.transition='stroke-dashoffset 2s ease-in-out '+dl+'s'; p.style.strokeDashoffset=0;
+          dots[i].style.transition='opacity .5s ease '+(dl+1.8)+'s'; dots[i].style.opacity=1; });
+      }); });
+    }
+    drawn=true;
+  }
+  var t; window.addEventListener('resize',function(){clearTimeout(t);t=setTimeout(build,120);});
+  if(document.fonts&&document.fonts.ready){ document.fonts.ready.then(build); } else { build(); }
+})();
+</script>
 </body>
 </html>
