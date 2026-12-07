@@ -577,3 +577,5 @@ html:has(.art-page){scroll-behavior:smooth}
 .home-q .vision{font-size:clamp(20px,1.75vw,25px);line-height:1.45}
 .home-q + .gap-s{height:clamp(24px,3vw,48px)}
 .home-top ~ .approach-wrap{margin-top:clamp(16px,2vw,32px)}
+.home-top nav a{font-size:18px}
+.home-top nav{gap:4px 22px}
