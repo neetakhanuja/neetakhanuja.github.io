@@ -95,6 +95,9 @@
   .f { padding: 30px 28px 32px; color: var(--ink); }
   .f .tag { display: inline-block; background: #FFF; font-weight: 700; font-size: 13px; letter-spacing: 0.06em; text-transform: uppercase; padding: 5px 12px; border-radius: 999px; margin-bottom: 18px; }
   .f p { font-size: 17px; margin-top: 10px; }
+  .inc { list-style: none; margin: 16px 0 0; padding: 14px 0 0; border-top: 1px solid rgba(42,37,34,0.18); font-size: 16px; }
+  .inc li { padding: 3px 0 3px 20px; position: relative; }
+  .inc li::before { content: ""; position: absolute; left: 0; top: 11px; width: 9px; height: 9px; border-radius: 40%; background: rgba(42,37,34,0.55); }
 
   .origins { display: grid; grid-template-columns: 1fr 1.4fr; gap: 48px; align-items: center; }
   .photos { display: grid; grid-template-columns: repeat(2, 1fr); gap: 14px; }
@@ -129,9 +132,9 @@
       <nav aria-label="Main">
         <a href="#how">How it works</a>
         <a href="#cards">The cards</a>
-        <a href="#formats">Formats</a>
+        <a href="#formats">Packages</a>
         <a href="#about">About</a>
-        <a class="btn" href="#contact" style="padding: 11px 22px; font-size: 16px">Get in touch</a>
+        <a class="btn" href="#contact" style="padding: 11px 22px; font-size: 16px">Request a quote</a>
       </nav>
     </header>
     <section class="hero">
@@ -139,7 +142,7 @@
         <span class="pill">Story circles for older adults</span>
         <h1>Stories, laughs and a little calm.</h1>
         <p class="lead">Residents pick illustrated cards, share stories from their lives, and get to know each other. Everyone goes home with an illustrated mindfulness journal of their own.</p>
-        <a class="btn" href="#contact">Bring it to your community</a>
+        <a class="btn" href="#contact">Book a Story Afternoon</a>
       </div>
       <div class="hero-art">
         <div class="hero-photo"><img src="images/hero-group.jpg" alt="Older adults laughing and talking together in a circle of chairs"></div>
@@ -257,14 +260,14 @@
 
   <section class="section" id="formats" style="padding-top: 20px">
     <div class="wrap">
-      <p class="kick" style="color: var(--red)">Formats</p>
+      <p class="kick" style="color: var(--red)">Packages</p>
       <h2>Pick what fits your calendar.</h2>
       <div class="formats">
-        <div class="f" style="background: var(--mint)"><span class="tag" style="color: #2F6B45">One session</span><h3>A Story Afternoon</h3><p>75–90 minutes for 8–12 residents. A good way to try it out.</p></div>
-        <div class="f" style="background: var(--sky)"><span class="tag" style="color: var(--navy)">Four weeks</span><h3>Four Weeks of Stories</h3><p>A weekly circle with new cards each time, so the group grows closer.</p></div>
-        <div class="f" style="background: var(--orange)"><span class="tag" style="color: var(--red)">Six weeks</span><h3>Six Weeks + Keepsake Book</h3><p>Weekly circles, take-home journals, and a printed book of the group’s stories.</p></div>
+        <div class="f" style="background: var(--mint)"><span class="tag" style="color: #2F6B45">One session</span><h3>A Story Afternoon</h3><p>75–90 minutes for 8–12 residents. A good way to try it out.</p><ul class="inc"><li>Facilitation and seated breathwork</li><li>All cards and materials</li></ul></div>
+        <div class="f" style="background: var(--sky)"><span class="tag" style="color: var(--navy)">Four weeks</span><h3>Four Weeks of Stories</h3><p>A weekly circle with new cards each time, so the group grows closer.</p><ul class="inc"><li>Weekly facilitation and breathwork</li><li>All cards and materials</li><li>A mindfulness journal for each resident</li></ul></div>
+        <div class="f" style="background: var(--orange)"><span class="tag" style="color: var(--red)">Six weeks</span><h3>Six Weeks + Keepsake Book</h3><p>Weekly circles, take-home journals, and a printed book of the group’s stories.</p><ul class="inc"><li>Weekly facilitation and breathwork</li><li>All cards and materials</li><li>A mindfulness journal for each resident</li><li>Design and printing of the keepsake book</li></ul></div>
       </div>
-      <p style="margin-top: 28px; color: #4A423C">Every program is adapted to your schedule, group size and residents’ needs. <a href="#contact" style="color: var(--red); font-weight: 600">Get in touch</a> for pricing.</p>
+      <p style="margin-top: 28px; color: #4A423C">Every package is adapted to your residents’ needs and quoted for your group size and schedule. <a href="#contact" style="color: var(--red); font-weight: 600">Request a quote</a>.</p>
     </div>
   </section>
 
@@ -299,7 +302,7 @@
     <div class="peb" style="width: 260px; height: 260px; left: -90px; top: -90px; background: var(--gold)"></div>
     <div class="peb" style="width: 190px; height: 190px; right: -60px; bottom: -80px; background: var(--orchid)"></div>
     <h2>Bring a story circle to your community.</h2>
-    <p>For activities and life enrichment teams at senior living communities.</p>
+    <p>For activities and life enrichment teams at senior living communities. Tell us your group size and preferred dates, and we’ll send a quote.</p>
     <a class="btn light" href="mailto:neetakhanuja@gmail.com" style="color: var(--red)">neetakhanuja@gmail.com</a>
   </section>
 
