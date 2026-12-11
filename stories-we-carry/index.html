@@ -11,8 +11,10 @@
   @font-face { font-family: "Bricolage"; src: url("fonts/BricolageGrotesque-Regular.ttf") format("truetype"); font-weight: 400; font-display: swap; }
   @font-face { font-family: "DM Sans Local"; src: url("fonts/DMSans.ttf") format("truetype"); font-weight: 100 1000; font-display: swap; }
   :root {
-    --mustard: #F2C14E; --terra: #C4532F; --teal: #2E7C8F; --plum: #93407F; --olive: #7C8A3C; --sage: #4A7A5E;
-    --brown: #3A1F0F; --ink: #2A2522; --muted: #6A615B; --line: #ECE7E2;
+    /* the nine colours on the story-card box, plus the box red */
+    --yellow: #EDD768; --mint: #9FCDAA; --sky: #8EBECC; --olive: #9CAC60; --navy: #3D6299;
+    --pink: #D9617C; --orchid: #CD7FBF; --orange: #EC9674; --gold: #ECBA49; --red: #AE4734;
+    --brown: #3A1F0F; --ink: #2A2522; --muted: #6A615B;
     --head: "Bricolage", "DM Sans Local", system-ui, sans-serif;
     --body: "DM Sans Local", system-ui, sans-serif;
   }
@@ -23,106 +25,105 @@
   img { display: block; max-width: 100%; height: auto; }
   p { margin: 0; }
   h1, h2, h3 { font-family: var(--head); font-weight: 700; line-height: 1.05; margin: 0; letter-spacing: -0.015em; }
-  h1 { font-size: clamp(46px, 6.4vw, 80px); }
+  h1 { font-size: clamp(46px, 6.2vw, 78px); }
   h2 { font-size: clamp(34px, 4.4vw, 54px); }
   h3 { font-size: 26px; line-height: 1.15; }
-  .wrap { max-width: 1160px; margin: 0 auto; padding: 0 28px; position: relative; }
-  .pill { display: inline-block; background: #FFF; color: #7A3B1E; font-weight: 600; font-size: 15px; padding: 7px 16px; border-radius: 999px; }
-  .btn { display: inline-block; background: var(--terra); color: #FFF; text-decoration: none; font-weight: 600; font-size: 18px; padding: 16px 28px; border-radius: 999px; border: 0; cursor: pointer; font-family: var(--body); }
-  .btn.light { background: #FFF; color: var(--terra); }
+  .wrap { max-width: 1160px; margin: 0 auto; padding: 0 28px; position: relative; z-index: 1; }
+  .pill { display: inline-block; background: #FFF; color: var(--red); font-weight: 600; font-size: 15px; padding: 7px 16px; border-radius: 999px; }
+  .btn { display: inline-block; background: var(--red); color: #FFF; text-decoration: none; font-weight: 600; font-size: 18px; padding: 16px 28px; border-radius: 999px; border: 0; cursor: pointer; font-family: var(--body); }
+  .btn.light { background: #FFF; color: var(--navy); }
   .btn:focus-visible, .deck button:focus-visible { outline: 3px solid var(--brown); outline-offset: 3px; }
-  .blob { position: absolute; border-radius: 50%; pointer-events: none; z-index: 0; }
-  .kit .wrap, .top .wrap { z-index: 1; }
-  .ph { display: flex; align-items: center; justify-content: center; text-align: center; padding: 24px; font-weight: 600; font-size: 16px; }
+  .peb { position: absolute; border-radius: 42%; pointer-events: none; z-index: 0; }
+  .kick { font-weight: 700; font-size: 15px; letter-spacing: 0.08em; text-transform: uppercase; margin-bottom: 14px; }
+  .section { padding: 100px 0; position: relative; overflow: hidden; }
 
-  /* header + hero */
-  .top { background: var(--mustard); position: relative; overflow: hidden; }
-  header { display: flex; justify-content: space-between; align-items: center; padding: 24px 0; position: relative; z-index: 3; }
+  /* hero */
+  .top { background: var(--gold); position: relative; overflow: hidden; }
+  header { display: flex; justify-content: space-between; align-items: center; padding: 24px 0; }
   .brand { font-family: var(--head); font-weight: 700; font-size: 26px; text-decoration: none; color: var(--brown); }
   nav { display: flex; gap: 28px; align-items: center; font-weight: 600; font-size: 16px; color: var(--brown); }
   nav a { text-decoration: none; }
-  .hero { display: grid; grid-template-columns: 1.05fr 0.95fr; gap: 40px; align-items: center; padding: 40px 0 110px; position: relative; z-index: 2; }
+  .hero { display: grid; grid-template-columns: 0.95fr 1.05fr; gap: 40px; align-items: center; padding: 30px 0 100px; }
   .hero h1 { color: var(--brown); margin: 22px 0 22px; }
-  .hero .lead { font-size: 22px; color: #5A3418; max-width: 540px; margin-bottom: 34px; }
-  .hero-art { position: relative; height: 480px; }
-  .hero-photo { position: absolute; right: 10px; top: 20px; width: 430px; height: 420px; border-radius: 46% 54% 42% 58% / 55% 45% 55% 45%; background: var(--terra); color: #FFF; overflow: hidden; }
+  .hero .lead { font-size: 22px; color: #4E2E14; max-width: 520px; margin-bottom: 34px; }
+  .hero-art { position: relative; height: 470px; }
+  .hero-photo { position: absolute; right: -30px; top: 24px; width: 600px; height: 420px; border-radius: 44% 56% 46% 54% / 52% 48% 52% 48%; overflow: hidden; }
   .hero-photo img { width: 100%; height: 100%; object-fit: cover; }
-  .hand { position: absolute; left: 0; bottom: 6px; display: flex; z-index: 2; }
-  .hand .card { width: 112px; margin-right: -34px; box-shadow: 0 10px 24px rgba(58,31,15,0.28); position: relative; transform-origin: 50% 100%; }
+  .hand { position: absolute; left: -10px; bottom: 0; display: flex; z-index: 2; }
+  .hand .card { width: 108px; margin-right: -34px; box-shadow: 0 10px 24px rgba(58,31,15,0.28); transform-origin: 50% 100%; }
 
-  /* steps */
-  .section { padding: 100px 0; position: relative; }
-  .kick { font-weight: 700; font-size: 15px; letter-spacing: 0.08em; text-transform: uppercase; margin-bottom: 14px; }
-  .steps { display: grid; grid-template-columns: repeat(3, 1fr); gap: 36px; margin-top: 52px; }
-  .step .num { width: 96px; height: 96px; border-radius: 50%; display: flex; align-items: center; justify-content: center; font-family: var(--head); font-weight: 700; font-size: 52px; color: #FFF; margin-bottom: 22px; }
-  .step .time { font-weight: 700; font-size: 14px; letter-spacing: 0.08em; text-transform: uppercase; color: var(--muted); margin-top: 6px; }
-  .step p { color: #4A423C; margin-top: 10px; font-size: 18px; }
+  /* how it works */
+  .how { display: grid; grid-template-columns: 1.15fr 0.85fr; gap: 56px; align-items: center; }
+  .steps { margin-top: 40px; }
+  .step { display: grid; grid-template-columns: 84px 1fr; gap: 22px; padding: 22px 0; border-top: 1px solid #EEE8E2; }
+  .step:last-child { border-bottom: 1px solid #EEE8E2; }
+  .step .num { width: 76px; height: 76px; border-radius: 42%; display: flex; align-items: center; justify-content: center; font-family: var(--head); font-weight: 700; font-size: 40px; color: #FFF; }
+  .step .time { font-weight: 700; font-size: 14px; letter-spacing: 0.08em; text-transform: uppercase; color: var(--muted); margin-top: 4px; }
+  .step p { color: #4A423C; margin-top: 6px; font-size: 18px; }
+  .how-photo { position: relative; }
+  .how-photo img { border-radius: 42% 58% 44% 56% / 50% 46% 54% 50%; aspect-ratio: 1 / 1.03; object-fit: cover; width: 100%; }
+  .how-photo .cap { margin-top: 14px; font-size: 15px; color: var(--muted); text-align: center; }
 
-  /* who gets what */
+  /* groups */
   .groups { display: grid; grid-template-columns: repeat(3, 1fr); gap: 22px; margin-top: 48px; }
-  .g { color: #FFF; padding: 36px 32px 38px; position: relative; overflow: hidden; }
+  .g { padding: 36px 32px 38px; position: relative; overflow: hidden; }
   .g h3 { font-size: 30px; margin-bottom: 20px; position: relative; }
   .g ul { list-style: none; margin: 0; padding: 0; position: relative; }
-  .g li { padding: 12px 0; border-top: 1px solid rgba(255,255,255,0.28); font-size: 17px; line-height: 1.45; }
+  .g li { padding: 12px 0; border-top: 1px solid rgba(255,255,255,0.3); font-size: 17px; line-height: 1.45; }
+  .g.dark li { border-top-color: rgba(42,37,34,0.18); }
   .g li b { display: block; font-size: 18px; }
 
-  /* kit / pick a card */
-  .kit { background: var(--teal); color: #FFF; overflow: hidden; }
+  /* cards */
+  .kit { background: var(--navy); color: #FFF; }
   .kit-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 56px; align-items: center; }
-  .kit .lead { font-size: 20px; opacity: 0.95; margin: 20px 0 30px; max-width: 480px; }
+  .kit .lead { font-size: 20px; margin: 20px 0 30px; max-width: 480px; opacity: 0.95; }
   .deck { position: relative; height: 360px; }
   .deck button { position: absolute; left: 50%; bottom: 8px; width: 132px; margin-left: -66px; padding: 0; border: 0; background: none; cursor: pointer; transform-origin: 50% 140%; transition: transform 0.35s ease; }
   .deck button img { box-shadow: 0 8px 20px rgba(0,0,0,0.25); }
   .qbox { background: #FFF; color: var(--ink); padding: 26px 30px; min-height: 150px; }
   .qbox .aspect { font-weight: 700; font-size: 14px; letter-spacing: 0.08em; text-transform: uppercase; margin-bottom: 8px; }
   .qbox .q { font-family: var(--head); font-weight: 700; font-size: 27px; line-height: 1.2; }
-  .kit-items { display: grid; grid-template-columns: repeat(3, 1fr); gap: 26px; margin-top: 70px; padding-top: 36px; border-top: 1px solid rgba(255,255,255,0.3); }
-  .kit-items h3 { font-size: 23px; margin-bottom: 8px; }
-  .kit-items p { font-size: 17px; opacity: 0.92; }
+  .stories { display: grid; grid-template-columns: 1.1fr 0.9fr; gap: 56px; align-items: center; }
+  .names { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 22px; }
+  .names span { color: var(--ink); font-weight: 600; font-size: 16px; padding: 8px 16px; border-radius: 999px; }
+  .journal { margin-top: 26px; font-size: 18px; color: #4A423C; }
 
-  /* research line */
-  .note { padding: 64px 0; }
+  .note { padding: 70px 0; }
   .note p { font-family: var(--head); font-size: clamp(24px, 2.6vw, 32px); line-height: 1.3; max-width: 900px; }
   .note .src { font-family: var(--body); font-size: 15px; color: var(--muted); margin-top: 14px; }
 
-  /* formats */
   .formats { display: grid; grid-template-columns: repeat(3, 1fr); gap: 22px; margin-top: 44px; }
-  .f { border: 3px solid; padding: 30px 28px 32px; }
-  .f .tag { display: inline-block; color: #FFF; font-weight: 700; font-size: 13px; letter-spacing: 0.06em; text-transform: uppercase; padding: 5px 12px; border-radius: 999px; margin-bottom: 18px; }
-  .f p { font-size: 17px; color: #4A423C; margin-top: 10px; }
+  .f { padding: 30px 28px 32px; color: var(--ink); }
+  .f .tag { display: inline-block; background: #FFF; font-weight: 700; font-size: 13px; letter-spacing: 0.06em; text-transform: uppercase; padding: 5px 12px; border-radius: 999px; margin-bottom: 18px; }
+  .f p { font-size: 17px; margin-top: 10px; }
 
-  /* origins */
   .origins { display: grid; grid-template-columns: 1fr 1.4fr; gap: 48px; align-items: center; }
   .photos { display: grid; grid-template-columns: repeat(2, 1fr); gap: 14px; }
-  .photos img, .photos .ph { aspect-ratio: 1 / 1; width: 100%; object-fit: cover; background: #EDE6DF; color: var(--muted); }
+  .photos img { aspect-ratio: 1 / 1; width: 100%; object-fit: cover; }
 
-  /* about */
   .about { display: grid; grid-template-columns: 0.8fr 1.2fr; gap: 56px; align-items: start; }
   .about p { color: #4A423C; }
 
-  /* contact */
-  .contact { background: var(--terra); color: #FFF; text-align: center; padding: 110px 28px; position: relative; overflow: hidden; }
-  .contact h2 { position: relative; max-width: 760px; margin: 0 auto 18px; }
-  .contact p { position: relative; font-size: 20px; margin-bottom: 34px; opacity: 0.95; }
-  .contact .btn { position: relative; }
+  .contact { background: var(--red); color: #FFF; text-align: center; padding: 110px 28px; position: relative; overflow: hidden; }
+  .contact h2, .contact p, .contact .btn { position: relative; z-index: 1; }
+  .contact h2 { max-width: 760px; margin: 0 auto 18px; }
+  .contact p { font-size: 20px; margin-bottom: 34px; opacity: 0.95; }
   footer { padding: 26px 0; font-size: 15px; color: var(--muted); }
   footer .wrap { display: flex; justify-content: space-between; gap: 16px; flex-wrap: wrap; }
 
   @media (max-width: 960px) {
-    .hero, .kit-grid, .origins, .about { grid-template-columns: 1fr; }
-    .hero-art { height: 400px; } .hero-photo { width: 340px; height: 330px; right: 0; }
-    .steps, .groups, .formats, .kit-items { grid-template-columns: 1fr; }
+    .hero, .how, .kit-grid, .stories, .origins, .about { grid-template-columns: 1fr; }
+    .hero-art { height: 380px; } .hero-photo { width: 100%; height: 330px; right: 0; }
+    .groups, .formats { grid-template-columns: 1fr; }
     nav a:not(.btn) { display: none; }
   }
-  @media print { nav, .blob { display: none; } .section { padding: 28px 0; } body { font-size: 12pt; } }
+  @media print { nav, .peb { display: none; } .section { padding: 28px 0; } body { font-size: 12pt; } }
 </style>
 </head>
 <body>
 
 <div class="top" id="top">
-  <div class="blob" style="width: 360px; height: 360px; right: -120px; top: -140px; background: var(--teal)"></div>
-  <div class="blob" style="width: 150px; height: 150px; right: 44%; bottom: -70px; background: var(--plum)"></div>
-  <div class="blob" style="width: 70px; height: 70px; left: 46%; top: 120px; background: var(--terra)"></div>
+  <div class="peb" style="width: 300px; height: 300px; right: -110px; top: -130px; background: var(--navy)"></div>
   <div class="wrap">
     <header>
       <a class="brand" href="#top">Stories We Carry</a>
@@ -141,9 +142,9 @@
         <p class="lead">Residents pick illustrated cards, share stories from their lives, and get to know each other. Everyone goes home with a journal of their own.</p>
         <a class="btn" href="#contact">Bring it to your community</a>
       </div>
-      <div class="hero-art" aria-hidden="true">
-        <div class="hero-photo ph">Stock photo:<br>residents laughing together</div>
-        <div class="hand">
+      <div class="hero-art">
+        <div class="hero-photo"><img src="images/hero-circle.jpg" alt="A group of older women laughing together in a circle of chairs"></div>
+        <div class="hand" aria-hidden="true">
           <img class="card" src="images/spa/social.png" alt="" style="transform: rotate(-16deg) translate(18px, 10px)">
           <img class="card" src="images/spa/emotions.png" alt="" style="transform: rotate(-2deg); z-index: 2">
           <img class="card" src="images/spa/change.png" alt="" style="transform: rotate(13deg) translate(-18px, 12px)">
@@ -156,39 +157,39 @@
 <main>
 
   <section class="section" id="how">
-    <div class="wrap">
-      <p class="kick" style="color: var(--terra)">How it works</p>
-      <h2>Three easy steps.</h2>
-      <div class="steps">
-        <div class="step">
-          <div class="num" style="background: var(--teal)">1</div>
-          <h3>Settle in</h3>
-          <div class="time">10 minutes</div>
-          <p>Gentle breathing and stretches, all done seated. The room calms down and everyone arrives.</p>
+    <div class="peb" style="width: 90px; height: 90px; right: 4%; top: 60px; background: var(--yellow)"></div>
+    <div class="wrap how">
+      <div>
+        <p class="kick" style="color: var(--red)">How it works</p>
+        <h2>Three easy steps.</h2>
+        <div class="steps">
+          <div class="step">
+            <div class="num" style="background: var(--navy)">1</div>
+            <div><h3>Settle in</h3><div class="time">10 minutes</div><p>Gentle breathing and stretches, all done seated. The room calms down and everyone arrives.</p></div>
+          </div>
+          <div class="step">
+            <div class="num" style="background: var(--red)">2</div>
+            <div><h3>Pick a card, share a story</h3><div class="time">45–60 minutes</div><p>Each card names an everyday moment, like “Someone Needed Me”. Small groups take turns. Anyone can pass.</p></div>
+          </div>
+          <div class="step">
+            <div class="num" style="background: var(--pink)">3</div>
+            <div><h3>Take it home</h3><div class="time">between sessions</div><p>A small illustrated journal with one short page a day, to keep reflecting at home.</p></div>
+          </div>
         </div>
-        <div class="step">
-          <div class="num" style="background: var(--terra)">2</div>
-          <h3>Pick a card, share a story</h3>
-          <div class="time">45–60 minutes</div>
-          <p>Each card names an everyday moment, like “Someone Needed Me”. Small groups take turns. Anyone can pass.</p>
-        </div>
-        <div class="step">
-          <div class="num" style="background: var(--plum)">3</div>
-          <h3>Take it home</h3>
-          <div class="time">between sessions</div>
-          <p>A small illustrated journal with one short page a day, to keep reflecting at home.</p>
-        </div>
+      </div>
+      <div class="how-photo">
+        <img src="images/breathwork.jpg" alt="Three older women doing seated breathing with their hands together, smiling">
       </div>
     </div>
   </section>
 
   <section class="section" style="padding-top: 0">
     <div class="wrap">
-      <p class="kick" style="color: var(--plum)">Who it’s for</p>
+      <p class="kick" style="color: var(--navy)">Who it’s for</p>
       <h2>Good for residents, staff and families.</h2>
       <div class="groups">
-        <div class="g" style="background: var(--terra)">
-          <div class="blob" style="width: 160px; height: 160px; right: -50px; top: -50px; background: rgba(255,255,255,0.12)"></div>
+        <div class="g" style="background: var(--pink); color: #FFF">
+          <div class="peb" style="width: 150px; height: 150px; right: -50px; top: -50px; background: var(--orchid)"></div>
           <h3>Residents</h3>
           <ul>
             <li><b>New friends</b>They learn where their neighbors grew up and what they were proud of.</li>
@@ -196,8 +197,8 @@
             <li><b>Time to reflect</b>On their strengths, the changes they’ve lived through, and what matters now.</li>
           </ul>
         </div>
-        <div class="g" style="background: var(--teal)">
-          <div class="blob" style="width: 160px; height: 160px; right: -50px; top: -50px; background: rgba(255,255,255,0.12)"></div>
+        <div class="g" style="background: var(--navy); color: #FFF">
+          <div class="peb" style="width: 150px; height: 150px; right: -50px; top: -50px; background: var(--sky)"></div>
           <h3>Your team</h3>
           <ul>
             <li><b>Ready to run</b>Planned sessions, all materials and a facilitator.</li>
@@ -205,8 +206,8 @@
             <li><b>Fits your wellness calendar</b>Social, emotional and purpose-focused, in one program.</li>
           </ul>
         </div>
-        <div class="g" style="background: var(--plum)">
-          <div class="blob" style="width: 160px; height: 160px; right: -50px; top: -50px; background: rgba(255,255,255,0.12)"></div>
+        <div class="g dark" style="background: var(--olive); color: #1F2410">
+          <div class="peb" style="width: 150px; height: 150px; right: -50px; top: -50px; background: var(--yellow)"></div>
           <h3>Families</h3>
           <ul>
             <li><b>Something to keep</b>An optional keepsake book of the group’s stories.</li>
@@ -219,22 +220,31 @@
   </section>
 
   <section class="section kit" id="cards">
-    <div class="blob" style="width: 300px; height: 300px; left: -140px; bottom: -170px; background: var(--mustard)"></div>
-    <div class="blob" style="width: 90px; height: 90px; right: 8%; top: 60px; background: var(--terra)"></div>
+    <div class="peb" style="width: 260px; height: 260px; left: -110px; bottom: -120px; background: var(--gold)"></div>
+    <div class="peb" style="width: 80px; height: 80px; right: 7%; top: 56px; background: var(--orange)"></div>
     <div class="wrap">
       <div class="kit-grid">
         <div>
-          <p class="kick" style="color: var(--mustard)">Try it</p>
+          <p class="kick" style="color: var(--yellow)">Try it</p>
           <h2>Pick a card.</h2>
           <p class="lead">Each reflection card asks one question about living and aging well. Tap a card to see what residents talk about.</p>
-          <div class="qbox"><div class="aspect" id="aspect" style="color: var(--teal)">Eight cards</div><div class="q" id="q">Which one would you pick?</div></div>
+          <div class="qbox"><div class="aspect" id="aspect" style="color: var(--navy)">Eight cards</div><div class="q" id="q">Which one would you pick?</div></div>
         </div>
         <div class="deck" id="deck" aria-label="Deck of reflection cards"></div>
       </div>
-      <div class="kit-items">
-        <div><h3>Reflection cards</h3><p>Eight illustrated cards, one question each.</p></div>
-        <div><h3>Story cards</h3><p>Everyday moments, like “One Courageous No” and “Changed with Age”.</p></div>
-        <div><h3>A journal to keep</h3><p>One short, illustrated page a day, at home.</p></div>
+    </div>
+  </section>
+
+  <section class="section" id="stories" style="padding-bottom: 40px">
+    <div class="wrap">
+      <div class="stories">
+        <img src="images/c-deck.png" alt="The story-card deck with two cards: Daily Meeting Place and It Gave Me Hope">
+        <div>
+          <p class="kick" style="color: var(--red)">The story cards</p>
+          <h3 style="font-size: 34px">Every card names an everyday moment.</h3>
+          <div class="names"><span style="background: var(--yellow)">Someone Needed Me</span><span style="background: var(--mint)">Daily Meeting Place</span><span style="background: var(--sky)">It Gave Me Hope</span><span style="background: var(--orange)">One Courageous No</span><span style="background: var(--orchid)">Changed with Age</span></div>
+          <p class="journal">Plus a small illustrated journal residents keep, with one short page a day.</p>
+        </div>
       </div>
     </div>
   </section>
@@ -248,21 +258,21 @@
 
   <section class="section" id="formats" style="padding-top: 20px">
     <div class="wrap">
-      <p class="kick" style="color: var(--teal)">Formats</p>
+      <p class="kick" style="color: var(--red)">Formats</p>
       <h2>Pick what fits your calendar.</h2>
       <div class="formats">
-        <div class="f" style="border-color: var(--teal)"><span class="tag" style="background: var(--teal)">One session</span><h3>A Story Afternoon</h3><p>75–90 minutes for 8–12 residents. A good way to try it out.</p></div>
-        <div class="f" style="border-color: var(--terra)"><span class="tag" style="background: var(--terra)">Four weeks</span><h3>Four Weeks of Stories</h3><p>A weekly circle with new cards each time, so the group grows closer.</p></div>
-        <div class="f" style="border-color: var(--plum)"><span class="tag" style="background: var(--plum)">Six weeks</span><h3>Six Weeks + Keepsake Book</h3><p>Weekly circles, take-home journals, and a printed book of the group’s stories.</p></div>
+        <div class="f" style="background: var(--mint)"><span class="tag" style="color: #2F6B45">One session</span><h3>A Story Afternoon</h3><p>75–90 minutes for 8–12 residents. A good way to try it out.</p></div>
+        <div class="f" style="background: var(--sky)"><span class="tag" style="color: var(--navy)">Four weeks</span><h3>Four Weeks of Stories</h3><p>A weekly circle with new cards each time, so the group grows closer.</p></div>
+        <div class="f" style="background: var(--orange)"><span class="tag" style="color: var(--red)">Six weeks</span><h3>Six Weeks + Keepsake Book</h3><p>Weekly circles, take-home journals, and a printed book of the group’s stories.</p></div>
       </div>
-      <p style="margin-top: 28px; color: #4A423C">Every program is adapted to your schedule, group size and residents’ needs. <a href="#contact" style="color: var(--terra); font-weight: 600">Get in touch</a> for pricing.</p>
+      <p style="margin-top: 28px; color: #4A423C">Every program is adapted to your schedule, group size and residents’ needs. <a href="#contact" style="color: var(--red); font-weight: 600">Get in touch</a> for pricing.</p>
     </div>
   </section>
 
   <section class="section" style="padding-top: 20px">
     <div class="wrap origins">
       <div>
-        <p class="kick" style="color: var(--olive)">Where it started</p>
+        <p class="kick" style="color: #6E7B3A">Where it started</p>
         <h2>First made with older adults in India.</h2>
         <p style="margin-top: 18px; color: #4A423C">The cards and journal were designed with older adults in urban India. In one study, all 24 participants completed the seven-day journal at home.</p>
       </div>
@@ -276,7 +286,7 @@
   <section class="section" id="about" style="padding-top: 20px">
     <div class="wrap about">
       <div>
-        <p class="kick" style="color: var(--terra)">Your facilitator</p>
+        <p class="kick" style="color: var(--red)">Your facilitator</p>
         <h2>Neeta Khanuja</h2>
       </div>
       <div>
@@ -287,12 +297,11 @@
   </section>
 
   <section class="contact" id="contact">
-    <div class="blob" style="width: 280px; height: 280px; left: -90px; top: -90px; background: var(--mustard)"></div>
-    <div class="blob" style="width: 200px; height: 200px; right: -60px; bottom: -80px; background: var(--plum)"></div>
-    <div class="blob" style="width: 60px; height: 60px; right: 22%; top: 50px; background: var(--teal)"></div>
+    <div class="peb" style="width: 260px; height: 260px; left: -90px; top: -90px; background: var(--gold)"></div>
+    <div class="peb" style="width: 190px; height: 190px; right: -60px; bottom: -80px; background: var(--orchid)"></div>
     <h2>Bring a story circle to your community.</h2>
     <p>For activities and life enrichment teams at senior living communities.</p>
-    <a class="btn light" href="mailto:neetakhanuja@gmail.com">neetakhanuja@gmail.com</a>
+    <a class="btn light" href="mailto:neetakhanuja@gmail.com" style="color: var(--red)">neetakhanuja@gmail.com</a>
   </section>
 
 </main>
@@ -305,13 +314,13 @@
 (function () {
   var cards = [
     ["social", "Social", "#B8901F", "What do relationships mean for you?"],
-    ["self-efficacy", "Self-efficacy", "#4A7A5E", "What do you like to do for yourself? How do you feel about things you can or cannot do?"],
-    ["change", "Change", "#2E7C8F", "Have you ever had the experience of change and how do you accept the changes that come with time?"],
-    ["life-satisfaction", "Life satisfaction", "#7C8A3C", "What do you do to increase contentment in your life?"],
-    ["decision-making", "Decision-making", "#B88A2E", "Do you reflect on your needs and make appropriate decisions for your life?"],
-    ["self-value", "Self-value", "#A84A55", "What actions can you take right now that will benefit both you and others?"],
-    ["age-association", "Age association", "#93407F", "How do you remain positive as you age?"],
-    ["emotions", "Emotions", "#C4532F", "Do you trust your inner self? And which emotion feels the clearest to you today?"]
+    ["self-efficacy", "Self-efficacy", "#527E6B", "What do you like to do for yourself? How do you feel about things you can or cannot do?"],
+    ["change", "Change", "#377996", "Have you ever had the experience of change and how do you accept the changes that come with time?"],
+    ["life-satisfaction", "Life satisfaction", "#777B41", "What do you do to increase contentment in your life?"],
+    ["decision-making", "Decision-making", "#B78937", "Do you reflect on your needs and make appropriate decisions for your life?"],
+    ["self-value", "Self-value", "#9D505C", "What actions can you take right now that will benefit both you and others?"],
+    ["age-association", "Age association", "#924687", "How do you remain positive as you age?"],
+    ["emotions", "Emotions", "#AB5236", "Do you trust your inner self? And which emotion feels the clearest to you today?"]
   ];
   var deck = document.getElementById("deck"), btns = [], picked = -1;
   function layout() {
