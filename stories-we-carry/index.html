@@ -5,246 +5,295 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="robots" content="noindex">
 <title>Stories We Carry · story circles for older adults</title>
-<meta name="description" content="Screen-free story circles for senior living communities: gentle breathwork, illustrated story cards and a take-home journal.">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;1,6..72,400&family=Karla:wght@400;500;600&display=swap" rel="stylesheet">
+<meta name="description" content="Story circles for senior living communities: seated breathwork, illustrated story cards, and a journal residents keep.">
 <style>
+  @font-face { font-family: "Bricolage"; src: url("fonts/BricolageGrotesque-Bold.ttf") format("truetype"); font-weight: 700; font-display: swap; }
+  @font-face { font-family: "Bricolage"; src: url("fonts/BricolageGrotesque-Regular.ttf") format("truetype"); font-weight: 400; font-display: swap; }
+  @font-face { font-family: "DM Sans Local"; src: url("fonts/DMSans.ttf") format("truetype"); font-weight: 100 1000; font-display: swap; }
   :root {
-    --ink: #222;
-    --muted: #6B6460;
-    --line: #E7E4E0;
-    --terra: #C4532F;
-    --mustard: #E2B33C;
-    --teal: #2E7C8F;
-    --plum: #93407F;
-    --olive: #7C8A3C;
-    --serif: "Newsreader", Georgia, serif;
-    --sans: "Karla", system-ui, sans-serif;
+    --mustard: #F2C14E; --terra: #C4532F; --teal: #2E7C8F; --plum: #93407F; --olive: #7C8A3C; --sage: #4A7A5E;
+    --brown: #3A1F0F; --ink: #2A2522; --muted: #6A615B; --line: #ECE7E2;
+    --head: "Bricolage", "DM Sans Local", system-ui, sans-serif;
+    --body: "DM Sans Local", system-ui, sans-serif;
   }
   * { box-sizing: border-box; }
   html { scroll-behavior: smooth; }
-  body { margin: 0; background: #FFF; color: var(--ink); font-family: var(--sans); font-size: 19px; line-height: 1.6; }
+  body { margin: 0; background: #FFF; color: var(--ink); font-family: var(--body); font-size: 19px; line-height: 1.6; overflow-x: hidden; }
   a { color: inherit; }
   img { display: block; max-width: 100%; height: auto; }
-  .wrap { max-width: 1120px; margin: 0 auto; padding: 0 28px; }
-  h1, h2, h3 { font-family: var(--serif); font-weight: 400; line-height: 1.15; margin: 0; }
-  h1 { font-size: clamp(42px, 6vw, 70px); letter-spacing: -0.01em; }
-  h2 { font-size: clamp(32px, 4vw, 46px); }
-  h3 { font-size: 26px; }
   p { margin: 0; }
-  .kicker { font-size: 13px; letter-spacing: 0.16em; text-transform: uppercase; color: var(--muted); margin-bottom: 16px; }
-  .section { padding: 96px 0; }
-  .btn { display: inline-block; background: var(--terra); color: #FFF; text-decoration: none; padding: 14px 26px; border-radius: 999px; font-weight: 600; font-size: 17px; border: 2px solid var(--terra); cursor: pointer; font-family: var(--sans); }
-  .btn.ghost { background: #FFF; color: var(--terra); }
-  .btn:focus-visible { outline: 3px solid var(--mustard); outline-offset: 3px; }
+  h1, h2, h3 { font-family: var(--head); font-weight: 700; line-height: 1.05; margin: 0; letter-spacing: -0.015em; }
+  h1 { font-size: clamp(46px, 6.4vw, 80px); }
+  h2 { font-size: clamp(34px, 4.4vw, 54px); }
+  h3 { font-size: 26px; line-height: 1.15; }
+  .wrap { max-width: 1160px; margin: 0 auto; padding: 0 28px; position: relative; }
+  .pill { display: inline-block; background: #FFF; color: #7A3B1E; font-weight: 600; font-size: 15px; padding: 7px 16px; border-radius: 999px; }
+  .btn { display: inline-block; background: var(--terra); color: #FFF; text-decoration: none; font-weight: 600; font-size: 18px; padding: 16px 28px; border-radius: 999px; border: 0; cursor: pointer; font-family: var(--body); }
+  .btn.light { background: #FFF; color: var(--terra); }
+  .btn:focus-visible, .deck button:focus-visible { outline: 3px solid var(--brown); outline-offset: 3px; }
+  .blob { position: absolute; border-radius: 50%; pointer-events: none; z-index: 0; }
+  .kit .wrap, .top .wrap { z-index: 1; }
+  .ph { display: flex; align-items: center; justify-content: center; text-align: center; padding: 24px; font-weight: 600; font-size: 16px; }
 
-  header { display: flex; justify-content: space-between; align-items: center; padding: 22px 28px; max-width: 1120px; margin: 0 auto; }
-  .brand { font-family: var(--serif); font-size: 24px; text-decoration: none; }
-  nav { display: flex; gap: 26px; align-items: center; font-size: 16px; }
+  /* header + hero */
+  .top { background: var(--mustard); position: relative; overflow: hidden; }
+  header { display: flex; justify-content: space-between; align-items: center; padding: 24px 0; position: relative; z-index: 3; }
+  .brand { font-family: var(--head); font-weight: 700; font-size: 26px; text-decoration: none; color: var(--brown); }
+  nav { display: flex; gap: 28px; align-items: center; font-weight: 600; font-size: 16px; color: var(--brown); }
   nav a { text-decoration: none; }
-  nav a:hover { color: var(--terra); }
-  nav a.btn:hover { color: #FFF; }
-  .stripe { display: flex; height: 6px; }
-  .stripe span { flex: 1; }
+  .hero { display: grid; grid-template-columns: 1.05fr 0.95fr; gap: 40px; align-items: center; padding: 40px 0 110px; position: relative; z-index: 2; }
+  .hero h1 { color: var(--brown); margin: 22px 0 22px; }
+  .hero .lead { font-size: 22px; color: #5A3418; max-width: 540px; margin-bottom: 34px; }
+  .hero-art { position: relative; height: 480px; }
+  .hero-photo { position: absolute; right: 10px; top: 20px; width: 430px; height: 420px; border-radius: 46% 54% 42% 58% / 55% 45% 55% 45%; background: var(--terra); color: #FFF; overflow: hidden; }
+  .hero-photo img { width: 100%; height: 100%; object-fit: cover; }
+  .hand { position: absolute; left: 0; bottom: 6px; display: flex; z-index: 2; }
+  .hand .card { width: 112px; margin-right: -34px; box-shadow: 0 10px 24px rgba(58,31,15,0.28); position: relative; transform-origin: 50% 100%; }
 
-  .hero { display: grid; grid-template-columns: 1.1fr 0.9fr; gap: 48px; align-items: center; padding: 72px 28px 88px; }
-  .hero .lead { font-size: 22px; color: #444; margin: 26px 0 34px; max-width: 560px; }
-  .hero-ctas { display: flex; gap: 14px; flex-wrap: wrap; }
-  .fan { position: relative; height: 440px; }
-  .fan img { position: absolute; width: 210px; box-shadow: 0 10px 28px rgba(0,0,0,0.16); transition: transform 0.4s ease; }
-  .fan img:nth-child(1) { left: 8%; top: 40px; transform: rotate(-12deg); }
-  .fan img:nth-child(2) { left: 32%; top: 0; transform: rotate(2deg); z-index: 2; }
-  .fan img:nth-child(3) { left: 56%; top: 52px; transform: rotate(13deg); }
-  .fan:hover img:nth-child(1) { transform: rotate(-16deg) translateX(-12px); }
-  .fan:hover img:nth-child(3) { transform: rotate(17deg) translateX(12px); }
+  /* steps */
+  .section { padding: 100px 0; position: relative; }
+  .kick { font-weight: 700; font-size: 15px; letter-spacing: 0.08em; text-transform: uppercase; margin-bottom: 14px; }
+  .steps { display: grid; grid-template-columns: repeat(3, 1fr); gap: 36px; margin-top: 52px; }
+  .step .num { width: 96px; height: 96px; border-radius: 50%; display: flex; align-items: center; justify-content: center; font-family: var(--head); font-weight: 700; font-size: 52px; color: #FFF; margin-bottom: 22px; }
+  .step .time { font-weight: 700; font-size: 14px; letter-spacing: 0.08em; text-transform: uppercase; color: var(--muted); margin-top: 6px; }
+  .step p { color: #4A423C; margin-top: 10px; font-size: 18px; }
 
-  .photo { background: #E6E3DE; display: flex; align-items: center; justify-content: center; color: var(--muted); font-size: 15px; text-align: center; padding: 12px; }
-  .photo.wide { aspect-ratio: 21 / 9; }
-  .photo.std { aspect-ratio: 4 / 3; }
+  /* who gets what */
+  .groups { display: grid; grid-template-columns: repeat(3, 1fr); gap: 22px; margin-top: 48px; }
+  .g { color: #FFF; padding: 36px 32px 38px; position: relative; overflow: hidden; }
+  .g h3 { font-size: 30px; margin-bottom: 20px; position: relative; }
+  .g ul { list-style: none; margin: 0; padding: 0; position: relative; }
+  .g li { padding: 12px 0; border-top: 1px solid rgba(255,255,255,0.28); font-size: 17px; line-height: 1.45; }
+  .g li b { display: block; font-size: 18px; }
 
-  .value { display: grid; grid-template-columns: 1fr 1fr; gap: 64px; }
-  .gets { list-style: none; margin: 28px 0 0; padding: 0; }
-  .gets li { display: grid; grid-template-columns: 22px 1fr; gap: 16px; padding: 16px 0; border-top: 1px solid var(--line); }
-  .gets li:last-child { border-bottom: 1px solid var(--line); }
-  .gets .dot { width: 16px; height: 16px; margin-top: 7px; }
-  .gets b { display: block; font-weight: 600; }
-  .gets span.t { color: var(--muted); font-size: 17px; }
+  /* kit / pick a card */
+  .kit { background: var(--teal); color: #FFF; overflow: hidden; }
+  .kit-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 56px; align-items: center; }
+  .kit .lead { font-size: 20px; opacity: 0.95; margin: 20px 0 30px; max-width: 480px; }
+  .deck { position: relative; height: 360px; }
+  .deck button { position: absolute; left: 50%; bottom: 8px; width: 132px; margin-left: -66px; padding: 0; border: 0; background: none; cursor: pointer; transform-origin: 50% 140%; transition: transform 0.35s ease; }
+  .deck button img { box-shadow: 0 8px 20px rgba(0,0,0,0.25); }
+  .qbox { background: #FFF; color: var(--ink); padding: 26px 30px; min-height: 150px; }
+  .qbox .aspect { font-weight: 700; font-size: 14px; letter-spacing: 0.08em; text-transform: uppercase; margin-bottom: 8px; }
+  .qbox .q { font-family: var(--head); font-weight: 700; font-size: 27px; line-height: 1.2; }
+  .kit-items { display: grid; grid-template-columns: repeat(3, 1fr); gap: 26px; margin-top: 70px; padding-top: 36px; border-top: 1px solid rgba(255,255,255,0.3); }
+  .kit-items h3 { font-size: 23px; margin-bottom: 8px; }
+  .kit-items p { font-size: 17px; opacity: 0.92; }
 
-  .draw { background: #F3F3F1; }
-  .draw-grid { display: grid; grid-template-columns: 0.9fr 1.1fr; gap: 56px; align-items: center; }
-  .stage { position: relative; height: 420px; display: flex; align-items: center; justify-content: center; }
-  .stage img { width: 270px; box-shadow: 0 14px 34px rgba(0,0,0,0.18); transition: transform 0.45s ease, opacity 0.25s ease; }
-  .stage img.flip { transform: rotate(-4deg) scale(0.92); opacity: 0; }
-  .prompt { font-family: var(--serif); font-size: clamp(28px, 3.2vw, 38px); line-height: 1.25; margin: 18px 0 30px; min-height: 3.8em; }
-  .aspect { font-size: 13px; letter-spacing: 0.16em; text-transform: uppercase; font-weight: 600; }
+  /* research line */
+  .note { padding: 64px 0; }
+  .note p { font-family: var(--head); font-size: clamp(24px, 2.6vw, 32px); line-height: 1.3; max-width: 900px; }
+  .note .src { font-family: var(--body); font-size: 15px; color: var(--muted); margin-top: 14px; }
 
-  .steps { display: grid; grid-template-columns: repeat(4, 1fr); gap: 24px; margin-top: 44px; }
-  .step .num { font-family: var(--serif); font-size: 54px; line-height: 1; margin-bottom: 10px; }
-  .step .time { font-size: 13px; letter-spacing: 0.12em; text-transform: uppercase; color: var(--muted); margin-bottom: 6px; }
-  .step p { font-size: 17px; color: #444; margin-top: 8px; }
-  .materials { display: grid; grid-template-columns: 1.2fr 1fr; gap: 24px; margin-top: 56px; align-items: center; }
-  .pages { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
-  .pages img { aspect-ratio: 4 / 3; object-fit: cover; }
+  /* formats */
+  .formats { display: grid; grid-template-columns: repeat(3, 1fr); gap: 22px; margin-top: 44px; }
+  .f { border: 3px solid; padding: 30px 28px 32px; }
+  .f .tag { display: inline-block; color: #FFF; font-weight: 700; font-size: 13px; letter-spacing: 0.06em; text-transform: uppercase; padding: 5px 12px; border-radius: 999px; margin-bottom: 18px; }
+  .f p { font-size: 17px; color: #4A423C; margin-top: 10px; }
 
-  .formats { display: grid; grid-template-columns: repeat(3, 1fr); gap: 22px; margin-top: 40px; }
-  .f { border-top: 6px solid; padding: 24px 4px 0; }
-  .f .len { font-size: 13px; letter-spacing: 0.12em; text-transform: uppercase; color: var(--muted); margin: 8px 0 10px; }
-  .f p { font-size: 17px; color: #444; }
-  .gallery { display: grid; grid-template-columns: 2fr 1fr 1fr; gap: 12px; }
-  .gallery .photo:first-child { grid-row: span 2; aspect-ratio: auto; }
+  /* origins */
+  .origins { display: grid; grid-template-columns: 1fr 1.4fr; gap: 48px; align-items: center; }
+  .photos { display: grid; grid-template-columns: repeat(3, 1fr); gap: 14px; }
+  .photos img, .photos .ph { aspect-ratio: 3 / 4; width: 100%; object-fit: cover; background: #EDE6DF; color: var(--muted); }
 
+  /* about */
   .about { display: grid; grid-template-columns: 0.8fr 1.2fr; gap: 56px; align-items: start; }
-  .contact { text-align: center; padding: 96px 28px; }
-  .contact h2 { margin-bottom: 14px; }
-  footer { border-top: 1px solid var(--line); padding: 26px 0; font-size: 14px; color: var(--muted); }
+  .about p { color: #4A423C; }
+
+  /* contact */
+  .contact { background: var(--terra); color: #FFF; text-align: center; padding: 110px 28px; position: relative; overflow: hidden; }
+  .contact h2 { position: relative; max-width: 760px; margin: 0 auto 18px; }
+  .contact p { position: relative; font-size: 20px; margin-bottom: 34px; opacity: 0.95; }
+  .contact .btn { position: relative; }
+  footer { padding: 26px 0; font-size: 15px; color: var(--muted); }
   footer .wrap { display: flex; justify-content: space-between; gap: 16px; flex-wrap: wrap; }
 
-  @media (max-width: 900px) {
-    .hero, .value, .draw-grid, .materials, .about { grid-template-columns: 1fr; }
-    .steps, .formats { grid-template-columns: 1fr 1fr; }
-    .fan { height: 360px; } .fan img { width: 170px; }
+  @media (max-width: 960px) {
+    .hero, .kit-grid, .origins, .about { grid-template-columns: 1fr; }
+    .hero-art { height: 400px; } .hero-photo { width: 340px; height: 330px; right: 0; }
+    .steps, .groups, .formats, .kit-items { grid-template-columns: 1fr; }
     nav a:not(.btn) { display: none; }
   }
-  @media (max-width: 560px) { .steps, .formats, .gallery { grid-template-columns: 1fr; } }
-  @media print { nav, .hero-ctas, .draw .btn { display: none; } .section { padding: 28px 0; } body { font-size: 12pt; } }
+  @media print { nav, .blob { display: none; } .section { padding: 28px 0; } body { font-size: 12pt; } }
 </style>
 </head>
 <body>
 
-<header>
-  <a class="brand" href="#top">Stories We Carry</a>
-  <nav aria-label="Main">
-    <a href="#afternoon">The afternoon</a>
-    <a href="#formats">Formats</a>
-    <a href="#about">About</a>
-    <a class="btn" href="#contact" style="padding: 10px 20px; font-size: 15px">Get in touch</a>
-  </nav>
-</header>
-<div class="stripe" aria-hidden="true"><span style="background: var(--terra)"></span><span style="background: var(--mustard)"></span><span style="background: var(--teal)"></span><span style="background: var(--plum)"></span><span style="background: var(--olive)"></span></div>
-
-<main id="top">
-
-  <section class="wrap hero">
-    <div>
-      <p class="kicker">Screen-free story circles for older adults</p>
-      <h1>An afternoon of stories, laughter and calm.</h1>
-      <p class="lead">Residents settle in with gentle seated breathing, draw illustrated story cards, and share moments from their lives with each other. Everyone goes home with a journal of their own.</p>
-      <div class="hero-ctas">
+<div class="top" id="top">
+  <div class="blob" style="width: 360px; height: 360px; right: -120px; top: -140px; background: var(--teal)"></div>
+  <div class="blob" style="width: 150px; height: 150px; right: 44%; bottom: -70px; background: var(--plum)"></div>
+  <div class="blob" style="width: 70px; height: 70px; left: 46%; top: 120px; background: var(--terra)"></div>
+  <div class="wrap">
+    <header>
+      <a class="brand" href="#top">Stories We Carry</a>
+      <nav aria-label="Main">
+        <a href="#how">How it works</a>
+        <a href="#cards">The cards</a>
+        <a href="#formats">Formats</a>
+        <a href="#about">About</a>
+        <a class="btn" href="#contact" style="padding: 11px 22px; font-size: 16px">Get in touch</a>
+      </nav>
+    </header>
+    <section class="hero">
+      <div>
+        <span class="pill">Story circles for older adults</span>
+        <h1>Stories, laughs and a little calm.</h1>
+        <p class="lead">Residents pick illustrated cards, share stories from their lives, and get to know each other. Everyone goes home with a journal of their own.</p>
         <a class="btn" href="#contact">Bring it to your community</a>
-        <a class="btn ghost" href="#draw">Draw a card</a>
       </div>
-    </div>
-    <div class="fan" aria-hidden="true">
-      <img src="images/spa/social.png" alt="">
-      <img src="images/spa/emotions.png" alt="">
-      <img src="images/spa/change.png" alt="">
-    </div>
-  </section>
-
-  <div class="wrap"><div class="photo wide">Photo: a story circle in progress</div></div>
-
-  <section class="section">
-    <div class="wrap value">
-      <div>
-        <p class="kicker">For residents</p>
-        <h2>A good afternoon together.</h2>
-        <ul class="gets">
-          <li><div class="dot" style="background: var(--teal)"></div><div><b>A calm start</b><span class="t">Gentle breathing and stretching, all done seated.</span></div></li>
-          <li><div class="dot" style="background: var(--terra)"></div><div><b>Stories that are heard</b><span class="t">Everyone gets a turn, and anyone can pass.</span></div></li>
-          <li><div class="dot" style="background: var(--mustard)"></div><div><b>Laughter and new friendships</b><span class="t">Neighbors find out what they have in common.</span></div></li>
-          <li><div class="dot" style="background: var(--plum)"></div><div><b>Something to take home</b><span class="t">A small illustrated journal to fill in at their own pace.</span></div></li>
-        </ul>
+      <div class="hero-art" aria-hidden="true">
+        <div class="hero-photo ph">Stock photo:<br>residents laughing together</div>
+        <div class="hand">
+          <img class="card" src="images/spa/social.png" alt="" style="transform: rotate(-16deg) translate(18px, 10px)">
+          <img class="card" src="images/spa/emotions.png" alt="" style="transform: rotate(-2deg); z-index: 2">
+          <img class="card" src="images/spa/change.png" alt="" style="transform: rotate(13deg) translate(-18px, 12px)">
+        </div>
       </div>
-      <div>
-        <p class="kicker">For your community</p>
-        <h2>Easy to run, easy to love.</h2>
-        <ul class="gets">
-          <li><div class="dot" style="background: var(--olive)"></div><div><b>Ready to go</b><span class="t">All materials are provided. Just a room and chairs.</span></div></li>
-          <li><div class="dot" style="background: var(--teal)"></div><div><b>No screens, no setup</b><span class="t">Cards, paper and conversation.</span></div></li>
-          <li><div class="dot" style="background: var(--terra)"></div><div><b>Works for every group</b><span class="t">Adapted for energy levels, mobility and memory care.</span></div></li>
-          <li><div class="dot" style="background: var(--mustard)"></div><div><b>Stories families love</b><span class="t">An optional keepsake book of the group’s stories.</span></div></li>
-        </ul>
-      </div>
-    </div>
-  </section>
+    </section>
+  </div>
+</div>
 
-  <section class="section draw" id="draw">
-    <div class="wrap draw-grid">
-      <div class="stage"><img id="card" src="images/spa/social.png" alt="Social card"></div>
-      <div>
-        <p class="kicker">Try it</p>
-        <div class="aspect" id="aspect" style="color: var(--mustard)">social</div>
-        <p class="prompt" id="prompt">What do relationships mean for you?</p>
-        <button class="btn" id="drawbtn" type="button">Draw another card</button>
-      </div>
-    </div>
-  </section>
+<main>
 
-  <section class="section" id="afternoon">
+  <section class="section" id="how">
     <div class="wrap">
-      <p class="kicker">How an afternoon goes</p>
-      <h2>Four simple steps.</h2>
+      <p class="kick" style="color: var(--terra)">How it works</p>
+      <h2>Three easy steps.</h2>
       <div class="steps">
-        <div class="step"><div class="num" style="color: var(--teal)">1</div><div class="time">10 minutes</div><h3>Arrive and breathe</h3><p>Seated breathing and gentle stretches to settle in.</p></div>
-        <div class="step"><div class="num" style="color: var(--terra)">2</div><div class="time">a few minutes</div><h3>Draw a card</h3><p>Each card names an everyday moment, like “Someone Needed Me”.</p></div>
-        <div class="step"><div class="num" style="color: var(--mustard)">3</div><div class="time">45–60 minutes</div><h3>Share and listen</h3><p>Small groups take turns telling stories at their own pace.</p></div>
-        <div class="step"><div class="num" style="color: var(--plum)">4</div><div class="time">at home</div><h3>Keep reflecting</h3><p>A seven-day journal with one short page a day.</p></div>
-      </div>
-      <div class="materials">
-        <img src="images/c-three-cards.png" alt="Three illustrated story cards: Someone Needed Me, One Courageous No, Changed with Age">
-        <div class="pages">
-          <img src="images/t-cover.jpg" alt="Journal cover">
-          <img src="images/t-energy.jpg" alt="Journal page: mood and energy">
-          <img src="images/t-d1.jpg" alt="Journal page: the people in your life">
-          <img src="images/t-d5.jpg" alt="Journal page: feeling valued">
+        <div class="step">
+          <div class="num" style="background: var(--teal)">1</div>
+          <h3>Settle in</h3>
+          <div class="time">10 minutes</div>
+          <p>Gentle breathing and stretches, all done seated. The room calms down and everyone arrives.</p>
+        </div>
+        <div class="step">
+          <div class="num" style="background: var(--terra)">2</div>
+          <h3>Pick a card, share a story</h3>
+          <div class="time">45–60 minutes</div>
+          <p>Each card names an everyday moment, like “Someone Needed Me”. Small groups take turns. Anyone can pass.</p>
+        </div>
+        <div class="step">
+          <div class="num" style="background: var(--plum)">3</div>
+          <h3>Take it home</h3>
+          <div class="time">between sessions</div>
+          <p>A small illustrated journal with one short page a day, to keep reflecting at home.</p>
         </div>
       </div>
     </div>
   </section>
 
-  <section class="section" id="formats" style="padding-top: 24px">
+  <section class="section" style="padding-top: 0">
     <div class="wrap">
-      <p class="kicker">Formats</p>
+      <p class="kick" style="color: var(--plum)">Who it’s for</p>
+      <h2>Good for residents, staff and families.</h2>
+      <div class="groups">
+        <div class="g" style="background: var(--terra)">
+          <div class="blob" style="width: 160px; height: 160px; right: -50px; top: -50px; background: rgba(255,255,255,0.12)"></div>
+          <h3>Residents</h3>
+          <ul>
+            <li><b>New friends</b>They learn where their neighbors grew up and what they were proud of.</li>
+            <li><b>An easy way in</b>The cards give quieter residents something to start with.</li>
+            <li><b>Time to reflect</b>On their strengths, the changes they’ve lived through, and what matters now.</li>
+          </ul>
+        </div>
+        <div class="g" style="background: var(--teal)">
+          <div class="blob" style="width: 160px; height: 160px; right: -50px; top: -50px; background: rgba(255,255,255,0.12)"></div>
+          <h3>Your team</h3>
+          <ul>
+            <li><b>Ready to run</b>Planned sessions, all materials and a facilitator.</li>
+            <li><b>Know residents better</b>Stories staff can bring up in everyday conversation.</li>
+            <li><b>Fits your wellness calendar</b>Social, emotional and purpose-focused, in one program.</li>
+          </ul>
+        </div>
+        <div class="g" style="background: var(--plum)">
+          <div class="blob" style="width: 160px; height: 160px; right: -50px; top: -50px; background: rgba(255,255,255,0.12)"></div>
+          <h3>Families</h3>
+          <ul>
+            <li><b>Something to keep</b>An optional keepsake book of the group’s stories.</li>
+            <li><b>More to talk about</b>New stories to ask about on their next visit.</li>
+            <li><b>A day to celebrate</b>A closing session families are welcome to join.</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section kit" id="cards">
+    <div class="blob" style="width: 300px; height: 300px; left: -140px; bottom: -170px; background: var(--mustard)"></div>
+    <div class="blob" style="width: 90px; height: 90px; right: 8%; top: 60px; background: var(--terra)"></div>
+    <div class="wrap">
+      <div class="kit-grid">
+        <div>
+          <p class="kick" style="color: var(--mustard)">Try it</p>
+          <h2>Pick a card.</h2>
+          <p class="lead">Each reflection card asks one question about living and aging well. Tap a card to see what residents talk about.</p>
+          <div class="qbox"><div class="aspect" id="aspect" style="color: var(--teal)">Eight cards</div><div class="q" id="q">Which one would you pick?</div></div>
+        </div>
+        <div class="deck" id="deck" aria-label="Deck of reflection cards"></div>
+      </div>
+      <div class="kit-items">
+        <div><h3>Reflection cards</h3><p>Eight illustrated cards, one question each.</p></div>
+        <div><h3>Story cards</h3><p>Everyday moments, like “One Courageous No” and “Changed with Age”.</p></div>
+        <div><h3>A journal to keep</h3><p>One short, illustrated page a day, at home.</p></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="note">
+    <div class="wrap">
+      <p>The cards come from Neeta’s PhD research on how older adults see their own aging. People who feel more positive about their own aging tend to live longer.</p>
+      <p class="src">Levy, Slade, Kunkel and Kasl, Journal of Personality and Social Psychology, 2002.</p>
+    </div>
+  </section>
+
+  <section class="section" id="formats" style="padding-top: 20px">
+    <div class="wrap">
+      <p class="kick" style="color: var(--teal)">Formats</p>
       <h2>Pick what fits your calendar.</h2>
       <div class="formats">
-        <div class="f" style="border-color: var(--teal)"><h3>A Story Afternoon</h3><div class="len">one session · 75–90 minutes</div><p>Breathwork and a story circle for 8–12 residents. A good way to try it out.</p></div>
-        <div class="f" style="border-color: var(--terra)"><h3>Four Weeks of Stories</h3><div class="len">weekly · 60–75 minutes</div><p>A new set of cards each week, so the group gets to know each other better.</p></div>
-        <div class="f" style="border-color: var(--plum)"><h3>Six Weeks + Keepsake Book</h3><div class="len">weekly · with journals</div><p>Weekly circles, take-home journals, and a printed book of the group’s stories to celebrate at the end.</p></div>
+        <div class="f" style="border-color: var(--teal)"><span class="tag" style="background: var(--teal)">One session</span><h3>A Story Afternoon</h3><p>75–90 minutes for 8–12 residents. A good way to try it out.</p></div>
+        <div class="f" style="border-color: var(--terra)"><span class="tag" style="background: var(--terra)">Four weeks</span><h3>Four Weeks of Stories</h3><p>A weekly circle with new cards each time, so the group grows closer.</p></div>
+        <div class="f" style="border-color: var(--plum)"><span class="tag" style="background: var(--plum)">Six weeks</span><h3>Six Weeks + Keepsake Book</h3><p>Weekly circles, take-home journals, and a printed book of the group’s stories.</p></div>
       </div>
-      <p style="margin-top: 32px; color: #444">Every workshop is adapted to your schedule, group size and residents’ needs. <a href="#contact" style="color: var(--terra)">Get in touch</a> for pricing.</p>
+      <p style="margin-top: 28px; color: #4A423C">Every program is adapted to your schedule, group size and residents’ needs. <a href="#contact" style="color: var(--terra); font-weight: 600">Get in touch</a> for pricing.</p>
     </div>
   </section>
 
-  <section class="section" style="padding-top: 24px">
-    <div class="wrap">
-      <div class="gallery">
-        <div class="photo">Photo</div>
-        <div class="photo std">Photo</div>
-        <div class="photo std">Photo</div>
-        <div class="photo std">Photo</div>
-        <div class="photo std">Photo</div>
+  <section class="section" style="padding-top: 20px">
+    <div class="wrap origins">
+      <div>
+        <p class="kick" style="color: var(--olive)">Where it started</p>
+        <h2>First made with older adults in India.</h2>
+        <p style="margin-top: 18px; color: #4A423C">The cards and journal were designed with older adults in urban India. In one study, all 24 participants completed the seven-day journal at home.</p>
+      </div>
+      <div class="photos">
+        <div class="ph">Photo: passing the story cards</div>
+        <div class="ph">Photo: cards on the table</div>
+        <div class="ph">Photo: sharing a story</div>
       </div>
     </div>
   </section>
 
-  <section class="section" id="about" style="padding-top: 24px">
+  <section class="section" id="about" style="padding-top: 20px">
     <div class="wrap about">
       <div>
-        <p class="kicker">Your facilitator</p>
+        <p class="kick" style="color: var(--terra)">Your facilitator</p>
         <h2>Neeta Khanuja</h2>
       </div>
       <div>
-        <p style="margin-bottom: 16px">Neeta designs reflection cards and journals with older adults. She is completing a PhD in Human-Computer Interaction at Carnegie Mellon University and Instituto Superior Técnico, University of Lisbon. In one of her studies, all 24 older adults who received the seven-day journal completed it.</p>
+        <p style="margin-bottom: 16px">Neeta designs reflection cards and journals with older adults. She is completing a PhD in Human-Computer Interaction at Carnegie Mellon University and Instituto Superior Técnico, University of Lisbon.</p>
         <p>She holds a 500-hour yoga teacher training certification and a diploma in movement arts, and leads the seated breathwork in every circle.</p>
       </div>
     </div>
   </section>
 
-  <section class="contact" id="contact" style="background: #F3F3F1">
+  <section class="contact" id="contact">
+    <div class="blob" style="width: 280px; height: 280px; left: -90px; top: -90px; background: var(--mustard)"></div>
+    <div class="blob" style="width: 200px; height: 200px; right: -60px; bottom: -80px; background: var(--plum)"></div>
+    <div class="blob" style="width: 60px; height: 60px; right: 22%; top: 50px; background: var(--teal)"></div>
     <h2>Bring a story circle to your community.</h2>
-    <p style="color: #444; margin-bottom: 28px">For activities and life enrichment teams at senior living communities and older adult centers.</p>
-    <a class="btn" href="mailto:neetakhanuja@gmail.com">neetakhanuja@gmail.com</a>
+    <p>For activities and life enrichment teams at senior living communities.</p>
+    <a class="btn light" href="mailto:neetakhanuja@gmail.com">neetakhanuja@gmail.com</a>
   </section>
 
 </main>
@@ -256,28 +305,35 @@
 <script>
 (function () {
   var cards = [
-    ["social", "#E2B33C", "What do relationships mean for you?"],
-    ["self-efficacy", "#4A7A5E", "What do you like to do for yourself? How do you feel about things you can or cannot do?"],
-    ["change", "#2E7C8F", "Have you ever had the experience of change and how do you accept the changes that come with time?"],
-    ["life-satisfaction", "#7C8A3C", "What do you do to increase contentment in your life?"],
-    ["decision-making", "#B88A2E", "Do you reflect on your needs and make appropriate decisions for your life?"],
-    ["self-value", "#A84A55", "What actions can you take right now that will benefit both you and others?"],
-    ["age-association", "#93407F", "How do you remain positive as you age?"],
-    ["emotions", "#C4532F", "Do you trust your inner self? And which emotion feels the clearest to you today?"]
+    ["social", "Social", "#B8901F", "What do relationships mean for you?"],
+    ["self-efficacy", "Self-efficacy", "#4A7A5E", "What do you like to do for yourself? How do you feel about things you can or cannot do?"],
+    ["change", "Change", "#2E7C8F", "Have you ever had the experience of change and how do you accept the changes that come with time?"],
+    ["life-satisfaction", "Life satisfaction", "#7C8A3C", "What do you do to increase contentment in your life?"],
+    ["decision-making", "Decision-making", "#B88A2E", "Do you reflect on your needs and make appropriate decisions for your life?"],
+    ["self-value", "Self-value", "#A84A55", "What actions can you take right now that will benefit both you and others?"],
+    ["age-association", "Age association", "#93407F", "How do you remain positive as you age?"],
+    ["emotions", "Emotions", "#C4532F", "Do you trust your inner self? And which emotion feels the clearest to you today?"]
   ];
-  var i = 0, img = document.getElementById("card");
-  document.getElementById("drawbtn").addEventListener("click", function () {
-    var n; do { n = Math.floor(Math.random() * cards.length); } while (n === i);
-    i = n; var c = cards[i];
-    img.classList.add("flip");
-    setTimeout(function () {
-      img.src = "images/spa/" + c[0] + ".png"; img.alt = c[0].replace("-", " ") + " card";
-      document.getElementById("aspect").textContent = c[0].replace("-", " ");
-      document.getElementById("aspect").style.color = c[1];
-      document.getElementById("prompt").textContent = c[2];
-      img.classList.remove("flip");
-    }, 250);
+  var deck = document.getElementById("deck"), btns = [], picked = -1;
+  function layout() {
+    btns.forEach(function (b, i) {
+      var a = -32 + i * (64 / (cards.length - 1));
+      b.style.transform = "rotate(" + a + "deg)" + (i === picked ? " translateY(-50px) scale(1.12)" : "");
+      b.style.zIndex = (i === picked) ? 30 : i;
+    });
+  }
+  cards.forEach(function (c, i) {
+    var b = document.createElement("button");
+    b.type = "button"; b.setAttribute("aria-label", c[1] + " card");
+    b.innerHTML = '<img src="images/spa/' + c[0] + '.png" alt="">';
+    b.addEventListener("click", function () {
+      picked = i; layout();
+      var a = document.getElementById("aspect"); a.textContent = c[1]; a.style.color = c[2];
+      document.getElementById("q").textContent = c[3];
+    });
+    deck.appendChild(b); btns.push(b);
   });
+  layout();
 })();
 </script>
 </body>
