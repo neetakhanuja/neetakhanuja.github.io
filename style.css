@@ -653,3 +653,6 @@ html:has(.art-page){scroll-behavior:smooth}
 .art-open h1{margin-top:0}
 .ch-tabs + .ch{margin-top:clamp(40px,4vw,56px)}
 .ch-tabs{margin-top:clamp(28px,3vw,40px)}
+@media print{.cv-page .cv-row:last-child{break-after:auto}}
+@media print{.cv-page .cv-sec + .cv-sec{margin-top:12pt}.cv-page .cv-list > li + li{margin-top:5pt}}
+.cv-sec .cv-d + .cv-list{margin-top:8px}
