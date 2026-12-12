@@ -612,3 +612,7 @@ html:has(.art-page){scroll-behavior:smooth}
 .chat-ctl{text-align:center;margin-top:18px}
 .chat-ctl button{font:inherit;font-size:.85em;color:var(--mute);background:none;border:none;text-decoration:underline;cursor:pointer;padding:4px}
 @media (max-width:640px){.talk{grid-template-columns:1fr;gap:20px}.side.m{text-align:left}}
+
+/* light gray box behind covers drawn on white */
+.pthumb.gbox{background:#f1f1f1;display:block}
+.pthumb.gbox img{mix-blend-mode:multiply}
