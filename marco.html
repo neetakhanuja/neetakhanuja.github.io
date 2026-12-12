@@ -128,7 +128,8 @@
         <p class="b m"><span>Marco</span><i>(smirks)</i> No one gets 100. Also, I hereby remind you that this is your last extension this month.</p>
         <p class="b l"><span>Laura</span>I know. Now give me back the laptop. And no more swallowing. I’ll clean you out tomorrow.</p>
       </div></div>
-      <p class="chat-ctl"><button type="button" id="chat-replay">play again</button></p>
+      <p class="chat-ctl"><button type="button" id="chat-sound">play with sound</button> · <button type="button" id="chat-replay">play again</button></p>
+      <audio id="chat-audio" src="media/marco-dialogue.mp3" preload="none"></audio>
     </div>
   </article>
 
@@ -175,14 +176,28 @@
     line.innerHTML='<span class="dots"><i></i><i></i><i></i></span>';side.classList.add('now');
     return line;
   }
-  function step(k){
-    if(k>=steps.length){timer=setTimeout(function(){[L,M].forEach(function(x){x.classList.remove('now');x.classList.add('was')})},2500);return}
+  var T=[0,0.1,4.26,7.3,7.45,8.6,10.03,15.53,23.4,24.3,27.6,29.9,32.15,36.95,41.68,45.35,54.87,58.18,64.41],END=71;
+  var au=document.getElementById('chat-audio'),sbtn=document.getElementById('chat-sound'),shown=-1,t0=0,raf=null,useAudio=false;
+  function render(k){
     var st=steps[k];
-    if(st.k==='d'){D.classList.remove('on');void D.offsetWidth;D.innerHTML=st.h;D.classList.add('on');timer=setTimeout(function(){step(k+1)},1700);return}
-    var side=st.k==='l'?L:M;var line=say(side,st.h);
-    timer=setTimeout(function(){line.innerHTML=st.h;D.classList.remove('on');timer=setTimeout(function(){step(k+1)},Math.min(4600,1200+st.n*40))},650);
+    if(st.k==='d'){D.classList.remove('on');void D.offsetWidth;D.innerHTML=st.h;D.classList.add('on');return}
+    var side=st.k==='l'?L:M,line=say(side,st.h);
+    setTimeout(function(){if(shown===k){line.innerHTML=st.h}},useAudio?250:650);
+    if(st.k!=='d')setTimeout(function(){if(shown>=k)D.classList.remove('on')},1200);
   }
-  function play(){clear();timer=setTimeout(function(){step(0)},300)}
+  function tick(){
+    var t=useAudio?au.currentTime:(performance.now()-t0)/1000;
+    while(shown+1<steps.length&&T[shown+1]<=t){shown++;render(shown)}
+    if(t<END&&!(useAudio&&au.ended)){raf=requestAnimationFrame(tick)}
+    else{[L,M].forEach(function(x){x.classList.remove('now');x.classList.add('was')})}
+  }
+  function start(withSound){
+    cancelAnimationFrame(raf);clear();shown=-1;useAudio=withSound;au.pause();au.currentTime=0;
+    if(withSound){au.play().then(function(){raf=requestAnimationFrame(tick)}).catch(function(){useAudio=false;t0=performance.now();raf=requestAnimationFrame(tick)})}
+    else{t0=performance.now();raf=requestAnimationFrame(tick)}
+  }
+  function play(){start(false)}
+  sbtn.addEventListener('click',function(){start(true)});
   var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting&&!started){started=true;play()}})},{threshold:.5});
   io.observe(talk);btn.addEventListener('click',play);
 })();
