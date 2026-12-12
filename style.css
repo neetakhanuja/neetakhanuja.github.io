@@ -622,3 +622,12 @@ html:has(.art-page){scroll-behavior:smooth}
 .skills b{display:block;font-size:.78em;letter-spacing:.08em;text-transform:uppercase;color:var(--blue);font-weight:400;margin-bottom:6px}
 .skills span{font-size:.92em;line-height:1.5}
 @media (max-width:760px){.skills{grid-template-columns:minmax(0,1fr)}}
+
+/* home: grouped work */
+.glabel{max-width:1120px;margin:0 auto clamp(20px,2.4vw,32px);font-size:.78em;letter-spacing:.08em;text-transform:uppercase;color:var(--blue);font-weight:400;display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;border-top:1px solid var(--hair);padding-top:14px}
+.glabel a{text-transform:none;letter-spacing:0;color:inherit;font-size:1.2em}
+.plist.grid2.g3{grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(40px,5vw,64px) clamp(24px,3vw,40px)}
+.g3 .ptxt b{font-size:clamp(19px,1.6vw,23px)}
+.g3 .ptxt > span{font-size:.92em}
+@media (max-width:900px){.plist.grid2.g3{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media (max-width:640px){.plist.grid2.g3{grid-template-columns:minmax(0,1fr)}}
