@@ -106,7 +106,7 @@
       <p>Marco has a personality. It is cheeky, it remembers, and it keeps a trust score for the person it lives with. A short film played out one evening between Marco and Laura.</p>
     </div>
     <div class="art" style="margin-top:40px">
-      <div class="chat">
+      <div class="chat-frame"><div class="chat" id="chat" aria-label="Dialogue between Laura and Marco">
         <p class="sd">Laura comes home after a hard day. Marco rolls up to her.</p>
         <p class="b l"><span>Laura</span>Not now, Marco. I’m really upset today.</p>
         <p class="b m"><span>Marco</span>What happened, Laura? Let me put on some jazz for you.</p>
@@ -115,8 +115,8 @@
         <p class="sd">[eating sound]</p>
         <p class="b l"><span>Laura</span>Oh my god, just look at you. You’ve become so fat.</p>
         <p class="b m"><span>Marco</span>Oh, and whose fault is that? Remember, I have seen you inside out. You have changed so much since you got me here. You make me stress eat all the time.</p>
-        <p class="sd">Marco swallows her holopad.</p>
-        <p class="b l"><span>Laura</span>No, not my holopad! I’m supposed to work today. Give it back.</p>
+        <p class="sd">Marco swallows her laptop.</p>
+        <p class="b l"><span>Laura</span>No, not my laptop! I’m supposed to work today. Give it back.</p>
         <p class="b m"><span>Marco</span>Dr. Lawrence won’t allow that, Laura.</p>
         <p class="b l"><span>Laura</span>I know, and I took an extension.</p>
         <p class="b m"><span>Marco</span>Oh, really? Then why does your face match the face of your liar self?</p>
@@ -125,8 +125,9 @@
         <p class="b m"><span>Marco</span>By the way, you were right about that extension. Extension confirmed. You proved me wrong, and your trust score just went up to 85%. Congratulations.</p>
         <p class="b l"><span>Laura</span>85? How do I even get to 100?</p>
         <p class="b m"><span>Marco</span><i>(smirks)</i> No one gets 100. Also, I hereby remind you that this is your last extension this month.</p>
-        <p class="b l"><span>Laura</span>I know. Now give me back the holopad. And no more swallowing. I’ll clean you out tomorrow.</p>
-      </div>
+        <p class="b l"><span>Laura</span>I know. Now give me back the laptop. And no more swallowing. I’ll clean you out tomorrow.</p>
+      </div></div>
+      <p class="chat-ctl"><button type="button" id="chat-replay">play again</button></p>
     </div>
   </article>
 
@@ -156,5 +157,29 @@
 
 <footer class="foot"><a href="design.html">design</a><a href="lost-in-place.html">next: Lost in Place</a></footer>
 <script src="thread.js"></script>
+<script>
+(function(){
+  var box=document.getElementById('chat');if(!box)return;
+  var items=[].slice.call(box.children),btn=document.getElementById('chat-replay');
+  var reduce=window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches;
+  var timer=null,started=false;
+  function reset(){clearTimeout(timer);items.forEach(function(el){el.classList.remove('on')});box.scrollTop=0}
+  function show(k){
+    if(k>=items.length)return;
+    var el=items[k];el.classList.add('on');
+    box.scrollTo({top:box.scrollHeight,behavior:'smooth'});
+    var n=(el.textContent||'').length;
+    var wait=el.classList.contains('sd')?1300:Math.min(4200,900+n*38);
+    timer=setTimeout(function(){show(k+1)},wait);
+  }
+  function play(){reset();timer=setTimeout(function(){show(0)},400)}
+  if(reduce){items.forEach(function(el){el.classList.add('on')});return}
+  box.classList.add('anim');
+  var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting&&!started){started=true;play()}})},{threshold:.4});
+  io.observe(box);
+  btn.addEventListener('click',play);
+})();
+</script>
+
 </body>
 </html>

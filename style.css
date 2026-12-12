@@ -594,3 +594,15 @@ html:has(.art-page){scroll-behavior:smooth}
 .chat .m{align-self:flex-end;background:#f4f4f4;border-color:#e4e4e4;border-bottom-right-radius:4px}
 .chat .m span{color:var(--blue)}
 .chat .sd{margin:8px 0 2px;text-align:center;font-style:italic;font-size:.85em;color:var(--mute)}
+
+.chat-frame{max-width:620px;margin:0 auto;height:460px;overflow:hidden;position:relative;border-top:1px solid var(--hair);border-bottom:1px solid var(--hair)}
+.chat-frame::before{content:"";position:absolute;left:0;right:0;top:0;height:40px;background:linear-gradient(#fff,rgba(255,255,255,0));z-index:1;pointer-events:none}
+.chat-frame .chat{height:100%;overflow-y:auto;scrollbar-width:none;padding:28px 0 24px}
+.chat-frame .chat::-webkit-scrollbar{display:none}
+.chat.anim > *{display:none;opacity:0;transform:translateY(8px);transition:opacity .35s,transform .35s}
+.chat.anim > .on{display:block;opacity:1;transform:none}
+.chat.anim > .b.on{animation:pop .35s ease-out}
+@keyframes pop{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}
+.chat-ctl{text-align:center;margin-top:14px}
+.chat-ctl button{font:inherit;font-size:.85em;color:var(--mute);background:none;border:none;text-decoration:underline;cursor:pointer;padding:4px}
+.chat-ctl button:hover{color:var(--ink)}
