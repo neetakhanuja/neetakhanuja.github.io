@@ -656,3 +656,7 @@ html:has(.art-page){scroll-behavior:smooth}
 @media print{.cv-page .cv-row:last-child{break-after:auto}}
 @media print{.cv-page .cv-sec + .cv-sec{margin-top:12pt}.cv-page .cv-list > li + li{margin-top:5pt}}
 .cv-sec .cv-d + .cv-list{margin-top:8px}
+
+.cv-prep{margin-top:4px}
+@media print{body.cv-page{font-size:10pt}.cv-page .cv-prep{list-style:none;padding-left:0}}
+.cv-sec p + .cv-list{margin-top:8px}
