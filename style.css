@@ -646,3 +646,6 @@ html:has(.art-page){scroll-behavior:smooth}
 @media (max-width:820px){.about3{grid-template-columns:minmax(0,1fr)}}
 .about-hero{max-width:920px}
 .about3{max-width:920px;grid-template-columns:3fr 2fr;gap:clamp(36px,5vw,64px)}
+/* home labels: ink, not accent blue */
+.skills b,.glabel{color:var(--ink)}
+.glabel a{color:var(--mute)}
