@@ -579,3 +579,9 @@ html:has(.art-page){scroll-behavior:smooth}
 .home-top ~ .approach-wrap{margin-top:clamp(16px,2vw,32px)}
 .home-top nav a{font-size:18px}
 .home-top nav{gap:4px 22px}
+
+/* marco quotes */
+.mq figure{margin:0;padding:18px 0;border-top:1px solid var(--hair)}
+.mq figure:first-child{border-top:none;padding-top:0}
+.mq blockquote{margin:0;font-size:clamp(19px,1.6vw,23px);line-height:1.35;font-style:italic}
+.mq figcaption{margin-top:6px;font-size:.85em;color:var(--mute)}
