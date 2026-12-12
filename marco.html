@@ -106,7 +106,8 @@
       <p>Marco has a personality. It is cheeky, it remembers, and it keeps a trust score for the person it lives with. A short film played out one evening between Marco and Laura.</p>
     </div>
     <div class="art" style="margin-top:40px">
-      <div class="chat-frame"><div class="chat" id="chat" aria-label="Dialogue between Laura and Marco">
+      <div class="talk" id="talk" aria-hidden="true"><div class="side l"><span class="who">Laura</span><p class="line"></p></div><div class="side m"><span class="who">Marco</span><p class="line"></p></div><p class="dir"></p></div>
+      <div class="sr-only"><div class="chat" id="chat" aria-label="Dialogue between Laura and Marco">
         <p class="sd">Laura comes home after a hard day. Marco rolls up to her.</p>
         <p class="b l"><span>Laura</span>Not now, Marco. I’m really upset today.</p>
         <p class="b m"><span>Marco</span>What happened, Laura? Let me put on some jazz for you.</p>
@@ -159,25 +160,31 @@
 <script src="thread.js"></script>
 <script>
 (function(){
-  var box=document.getElementById('chat');if(!box)return;
-  var items=[].slice.call(box.children),btn=document.getElementById('chat-replay');
-  var reduce=window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches;
+  var src=document.getElementById('chat'),talk=document.getElementById('talk');if(!src||!talk)return;
+  var steps=[].slice.call(src.children).map(function(el){
+    var t=el.cloneNode(true);var lab=t.querySelector('span');if(lab)lab.remove();
+    return {k:el.classList.contains('l')?'l':el.classList.contains('m')?'m':'d',h:t.innerHTML.trim(),n:t.textContent.length};
+  });
+  var L=talk.querySelector('.l'),M=talk.querySelector('.m'),D=talk.querySelector('.dir'),btn=document.getElementById('chat-replay');
   var timer=null,started=false;
-  function reset(){clearTimeout(timer);items.forEach(function(el){el.classList.remove('on')});box.scrollTop=0}
-  function show(k){
-    if(k>=items.length)return;
-    var el=items[k];el.classList.add('on');
-    box.scrollTo({top:box.scrollHeight,behavior:'smooth'});
-    var n=(el.textContent||'').length;
-    var wait=el.classList.contains('sd')?1300:Math.min(4200,900+n*38);
-    timer=setTimeout(function(){show(k+1)},wait);
+  function clear(){clearTimeout(timer);[L,M].forEach(function(x){x.classList.remove('now','was');x.querySelector('.line').innerHTML=''});D.innerHTML='';D.classList.remove('on')}
+  function say(side,html){
+    var other=side===L?M:L;
+    if(other.classList.contains('now')){other.classList.remove('now');other.classList.add('was')}
+    var line=side.querySelector('.line');side.classList.remove('now','was');
+    line.innerHTML='<span class="dots"><i></i><i></i><i></i></span>';side.classList.add('now');
+    return line;
   }
-  function play(){reset();timer=setTimeout(function(){show(0)},400)}
-  if(reduce){items.forEach(function(el){el.classList.add('on')});return}
-  box.classList.add('anim');
-  var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting&&!started){started=true;play()}})},{threshold:.4});
-  io.observe(box);
-  btn.addEventListener('click',play);
+  function step(k){
+    if(k>=steps.length){timer=setTimeout(function(){[L,M].forEach(function(x){x.classList.remove('now');x.classList.add('was')})},2500);return}
+    var st=steps[k];
+    if(st.k==='d'){D.classList.remove('on');void D.offsetWidth;D.innerHTML=st.h;D.classList.add('on');timer=setTimeout(function(){step(k+1)},1700);return}
+    var side=st.k==='l'?L:M;var line=say(side,st.h);
+    timer=setTimeout(function(){line.innerHTML=st.h;D.classList.remove('on');timer=setTimeout(function(){step(k+1)},Math.min(4600,1200+st.n*40))},650);
+  }
+  function play(){clear();timer=setTimeout(function(){step(0)},300)}
+  var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting&&!started){started=true;play()}})},{threshold:.5});
+  io.observe(talk);btn.addEventListener('click',play);
 })();
 </script>
 
