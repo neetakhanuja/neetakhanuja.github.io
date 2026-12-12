@@ -660,3 +660,4 @@ html:has(.art-page){scroll-behavior:smooth}
 .cv-prep{margin-top:4px}
 @media print{body.cv-page{font-size:10pt}.cv-page .cv-prep{list-style:none;padding-left:0}}
 .cv-sec p + .cv-list{margin-top:8px}
+@media print{@page{size:Letter;margin:14mm 16mm 14mm}}
